@@ -1,6 +1,6 @@
 ﻿### 5.9 Pulse Chart
 
-**2026-11-25 10:55**
+**2026-11-25 17:00**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [5. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Page-Reference)
 
@@ -18,6 +18,8 @@ Open **Pulse Chart** from the connected telescope's **Mount Info** panel. It dis
 | **RA / RA rejected / Dec / Dec rejected** | Show or hide the corresponding series. |
 | **Pause / Resume** | Inspect a frozen snapshot or return to live display. |
 | **Clear** | Clear the displayed pulse data. |
+
+A guide pulse is a timed correction requested by a guiding client; it is not itself a measurement of the star's tracking error. Use the RA and Dec switches to isolate one axis, and compare the rejected series with the guiding client's own logs. The minimum pulse settings are per axis in **Tracking & Guiding**; check those and the client configuration before adjusting them. Chart units and appearance change the presentation, not the guiding commands.
 
 Both charts save their display selections. The charts are diagnostic views; do not infer mount safety from them.
 

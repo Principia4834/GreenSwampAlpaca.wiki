@@ -1,6 +1,6 @@
 ﻿### 5.11 3D Telescope View
 
-**2026-11-25 10:55**
+**2026-11-25 17:00**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [5. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Page-Reference)
 
@@ -14,7 +14,13 @@ The toolbar provides **Save View**, **Center on Mount**, **Reset Camera** and **
 
 ![3D telescope view options](https://raw.githubusercontent.com/Principia4834/GreenSwampAlpaca/79db0250965f1cba336e8eb498a99620a46d32f7/GreenSwamp.Alpaca.Server/docs/images/user-guide/telescope-3d-options.png)
 
-The model is a visual aid, not a collision detector. If the mount starts in an unknown position or its reference position is wrong, the displayed orientation may also be wrong. Always check the physical mount and its surroundings.
+| Options group | What it changes |
+|---|---|
+| **Appearance** | Choose the background and model colour; toggle the grid, cardinal labels and heading. Cardinal size is available when labels are shown. The model selector is available when assembly mode is off. |
+| **Mount composition** | Enable assembly mode to choose separate support, mount and telescope components and telescope size. These choices change the visualization, not the connected hardware. |
+| **Axis adjustments** | Adjust the displayed RA and Dec orientation to suit the model. These visual adjustments do not establish the mount's physical position or correct alignment. |
+
+**Save View** retains the current camera view; **Center on Mount** recentres it and **Reset Camera** restores the camera. The model is a visual aid, not a collision detector. If the mount starts in an unknown position or its reference position is wrong, the displayed orientation may also be wrong. Always check the physical mount and its surroundings.
 
 ---
 
