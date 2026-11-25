@@ -1,6 +1,6 @@
 ﻿### An ASCOM client cannot find the server via discovery
 
-**2026-11-25 17:47**
+**2026-11-25 17:49**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [13. Troubleshooting](https://github.com/Principia4834/GreenSwampAlpaca/wiki/13.-Troubleshooting)
 

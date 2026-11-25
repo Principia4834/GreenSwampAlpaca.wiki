@@ -1,6 +1,6 @@
 ﻿### 6.3 Observatory Settings
 
-**2026-11-25 17:47**
+**2026-11-25 17:49**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [6. Settings Explorer In Depth](https://github.com/Principia4834/GreenSwampAlpaca/wiki/6.-Settings-Explorer-In-Depth)
 

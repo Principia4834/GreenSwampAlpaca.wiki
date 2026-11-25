@@ -1,6 +1,6 @@
 ﻿### 3.2 Default Port and URL
 
-**2026-11-25 17:47**
+**2026-11-25 17:49**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [3. Getting Started](https://github.com/Principia4834/GreenSwampAlpaca/wiki/3.-Getting-Started)
 
