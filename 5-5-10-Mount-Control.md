@@ -1,6 +1,6 @@
 ﻿### 5.10 Mount Control
 
-**2026-11-25 17:09**
+**2026-11-25 17:47**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [5. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Page-Reference)
 
@@ -36,7 +36,11 @@ The bottom **power** button opens a shutdown confirmation, including a warning w
 
 #### Coordinates and Go To
 
-Select **RA/Dec** or **Alt/Az** below the target fields. RA accepts hours, minutes and seconds or decimal hours, for example `23 15 12.55` or `23.75`. Dec accepts signed degrees, minutes and seconds or decimal degrees, for example `+56 19 25.57` or `-56.32`. Altitude and azimuth also accept degrees/minutes/seconds or decimal degrees. Check field validation, sign and units before selecting **Go To**. **Copy** puts the current coordinates into the fields; it does not move the mount. **Sync** associates the entered RA/Dec with the current pointing rather than slewing to it; it is available only in RA/Dec mode when the device supports it. A bad sync can make subsequent pointing unreliable.
+Select **RA/Dec** or **Alt/Az** below the target fields. Enter either decimal values or one, two or three coordinate components. Components may be separated by spaces or colons; RA also accepts `h`, `m` and `s` suffixes, while angular coordinates accept degree and prime marks. Examples include `23 15 12.55`, `23:15:12.55`, `23h 15m 12.55s`, `23.75`, `+56° 19′ 25.57″` and `-56.32`. A single comma is accepted as a decimal separator when there is no period in the input; do not use a comma to separate coordinate components. Decimal values are displayed with a period.
+
+RA is in hours and must be at least 0 and less than 24. Dec and altitude are in degrees from −90 to +90; azimuth is from 0 to 360. In component form, minutes must be whole numbers from 0 to 59 and seconds may be decimal but must be at least 0 and less than 60. RA and azimuth cannot be negative; Dec and altitude may have a leading sign. Invalid or out-of-range input is rejected before motion.
+
+**Copy** puts the current coordinates into the fields; it does not move the mount. **Sync** associates the entered RA/Dec with the current pointing rather than slewing to it; it is available only in RA/Dec mode when the device supports it. A bad sync can make subsequent pointing unreliable.
 
 Both **Go To** and **Sync** show a confirmation with the formatted coordinate pair: inspect it and choose **Accept** or **Cancel**. Go To checks the target against the configured horizon Go To limit before confirmation; a rejected target does not initiate a slew. Accepting a valid Go To requests motion; accepting Sync changes the assumed pointing. Watch for warning or error messages.
 
@@ -53,7 +57,18 @@ Both **Go To** and **Sync** show a confirmation with the formatted coordinate pa
 | **Limits** | Toggle the configured limits. Check their thresholds and actions; warning-only is not an automatic stop. |
 | **Settings** | Open the Go To settings panel to select/manage park positions and edit the available tracking and horizon limit controls. Save changes in the panel. |
 
-Park, unpark and home each request confirmation. Buttons can be disabled by connection, parked/slewing state or device capability; the flip button appears for GEM mode only. Tracking and the limits toggle act directly without a confirmation dialog.
+Park, unpark and home each request confirmation. Tracking and the limits toggle act directly without a confirmation dialog.
+
+| Button | Availability |
+|---|---|
+| **Park / Unpark** | Requires the UI connection and the corresponding mount capability (**Can Park** or **Can Unpark**). |
+| **Home** | Requires the UI connection, a home-capable mount and a mount that is not parked. |
+| **Tracking** | Requires the UI connection. |
+| **Flip** | Shown only in GEM mode; requires the UI connection and is disabled while slewing. |
+| **Re-sync** | Requires the UI connection and is disabled while slewing. |
+| **AutoHome** | Requires the UI connection and is disabled while parked. The button does not establish that the hardware has home sensors; confirm support before starting. |
+| **Limits** | Requires the UI connection. |
+| **Go To settings cog** | The panel is within the UI-connection-disabled Go To controls. |
 
 **Flip Side of Pier dialog:** **Flip Now** requests the opposite pier side while retaining the sky position, subject to the flip limits. **Flip on next GoTo** changes the deferred-flip setting. The dialog's **Cancel** closes without an immediate flip, but still applies the current switch value; restore the switch first if you do not want to change it. Check physical clearance for either operation.
 
@@ -71,9 +86,9 @@ Open the cog in the Go To panel. Expand each section to reveal its controls:
 | **Tracking Limits** | Select **No action**, **Stop tracking** or **Park**. Its cog reveals **Flip Angle** (0–30°) and **Tracking Limit After Flip Angle** (0–15°). These are angular settings, not time values. |
 | **Horizon Limits** | Select **No action**, **Stop tracking** or **Park**. Its cog reveals **Horizon Tracking Limit** and **Horizon Go To Limit**; the latter accepts −20 to 30°. The Go To limit is distinct from the tracking action. |
 | **Voice announcements** | Enable or disable voice announcements for the connected device. |
-| **Save / Cancel / Close** | Save applies pending panel edits; Cancel discards those edits and closes. With no pending edits, Close exits the panel. The separate park-manager actions below are applied as they are performed, not staged by this panel. |
+| **Save / Cancel / Close** | Save applies pending edits to the running mount settings; this panel does not write the device settings file. To retain settings across a restart, make and save the corresponding changes in Settings Explorer. Cancel discards pending panel edits; with no pending edits, Close exits. Park-manager actions below apply immediately and are not staged by this panel. |
 
-In the **park manager**, select a position; **Update** replaces it with the current mount position and **Delete** removes it, but the final position cannot be deleted. **Add New** reveals a name field (up to 12 characters), **Create**, and **Cancel**. Creating or updating requires a running mount; **Close** closes the manager. To create a safe position, connect the mount, carefully move it to the desired position, then create the name. Select the intended position in the Go To panel and save it. Check the entire route before parking. When a limit action is set to Park, verify the corresponding park destination in **Settings Explorer → Limits** too.
+In the **park manager**, select a position; **Update** replaces it with the current mount position and **Delete** removes it immediately without a confirmation dialog. At least one position must remain, so Delete is disabled when only one exists. **Add New** reveals a name field (up to 12 characters), **Create**, and **Cancel**. Creating or updating requires a running mount; **Close** closes the manager. To create a safe position, connect the mount, carefully move it to the desired position, then create the name. Select the intended position in the Go To panel and save it. Check the entire route before parking. When a limit action is set to Park, verify the corresponding park destination in **Settings Explorer → Limits** too.
 
 #### Hand Controller
 
@@ -98,7 +113,9 @@ Backlash compensation addresses mechanical play; coordinate its use with the gui
 
 #### Mount Info dials
 
-**RA/Dec** shows celestial-coordinate dials, **Alt/Az** shows horizon-coordinate dials, and **Optics** shows the actual X/Y axis positions. The three launch buttons open the Axis Chart, Pulse Chart and 3D View for this device; each requires the UI connection.
+Choose **RA/Dec** for the right-ascension and declination dials, **Alt/Az** for azimuth and altitude, or **Optics** for the actual X/Y axis positions. The three launch buttons open the Axis Chart, Pulse Chart and 3D View for this device; all three are disabled until the UI client is connected.
+
+The legacy [GS Server manual's Main Window reference](https://greenswamp.org/manual/main-window) remains useful for interpreting coordinate readouts such as LHA/LST and for the distinction between axis motion and guiding directions. It describes the older desktop program: controls such as mouse lock, scheduled parking and spiral search are not features of this web page.
 
 > **Safety:** A flip, home, park or AutoHome operation can move the mount. Check the route and cables and supervise the movement. Re-sync changes the server's assumed position; ensure the physical mount is actually at the selected reference position first. Test configured limits on your equipment and do not assume that a warning alone stops motion.
 

@@ -1,6 +1,6 @@
 ﻿### 5.4 Monitor
 
-**2026-11-25 17:25**
+**2026-11-25 17:47**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [5. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Page-Reference)
 
@@ -20,14 +20,14 @@ The scrollable, monospaced buffer shows recent captured records. Controls:
 | Write Buffer to File | (Fast Monitor mode only) Flushes the in-memory buffer to a log file |
 
 **Logging Settings**
-Expand the logging panel to adjust filters also available in Settings Explorer → Logging. Save changes with **Save**. Four filter categories:
+Expand the logging panel to adjust filters also available in Settings Explorer → Logging. Save changes with **Save**. The panel groups its controls into four rows:
 
-- **Device Filters** — which device types produce log entries (Server, Telescope, UI)
-- **Category Filters** — which subsystem categories appear (Driver, Interface, Server, Mount, etc.)
-- **Message Type Filters** — which severity levels appear (Info, Warning, Error, Debug, Data)
-- **Logging Control** — enable/disable the session log file, monitor log file, and charting data file
+- **Device** — Server Device, Telescope, UI and Other filters
+- **Category** — subsystem categories such as Driver, Interface, Server, Mount and Alignment
+- **Type** — Information, Data, Warning, Error and Debug filters
+- **Logging** — Auto-start, Log Monitor, Log Session and Log Charting controls
 
-Use **Quick Set Actions** to select filter categories or clear filters; see [Section 6.5](https://github.com/Principia4834/GreenSwampAlpaca/wiki/6-6-5-Logging-Settings). The Logging editor is a combined panel, not a set of separate tree leaves.
+Use **Quick Set Actions** to select filter categories or clear filters; see [Section 6.5](https://github.com/Principia4834/GreenSwampAlpaca/wiki/6-6-5-Logging-Settings#65-logging-settings). The Logging editor is a combined panel, not a set of separate tree leaves.
 
 ---
 

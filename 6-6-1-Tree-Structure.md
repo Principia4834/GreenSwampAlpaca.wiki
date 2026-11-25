@@ -1,6 +1,6 @@
 ﻿### 6.1 Tree Structure
 
-**2026-11-25 17:25**
+**2026-11-25 17:47**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [6. Settings Explorer In Depth](https://github.com/Principia4834/GreenSwampAlpaca/wiki/6.-Settings-Explorer-In-Depth)
 
@@ -24,9 +24,11 @@ Selecting **Telescope Devices** shows the device manager: **Add Device**, delete
 | Control | Action |
 |---|---|
 | **Expand All / Collapse All** | Open or close tree branches. |
-| **Search** | Filter the tree; clear the search to restore the full view. |
+| **Search** | Filter nodes by their displayed label or description; clear the search to restore the full tree. |
 | **Show Hidden** | Reveal the four advanced device leaves above and additional advanced fields in some editors, GPS and Logging. |
 | **Export** | Create a settings and logs archive; inspect it for sensitive information before sharing. |
+
+Each tree node has a hover description. Settings Explorer can also open a device editor directly with `?device=N&group=GroupName` query parameters; for example, `/settings-explorer?device=0&group=Tracking%20%26%20Guiding` selects the Tracking & Guiding leaf for device 0 when it exists.
 
 ---
 
