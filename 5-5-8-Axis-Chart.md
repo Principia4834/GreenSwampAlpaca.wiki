@@ -1,6 +1,6 @@
 ﻿### 5.8 Axis Chart
 
-**2026-11-25 10:55**
+**2026-11-25 17:09**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [5. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Page-Reference)
 
@@ -18,7 +18,14 @@ In **Control**, connect the selected telescope and select **Axis Chart** in **Mo
 | **Axis switches** | Show or hide either axis series. |
 | **Clear** | Clear the displayed chart data. |
 
-When paused, the chart exposes controls for inspecting the snapshot, including zoom, pan and export. The data-window selector is unavailable until live display resumes. A disconnected or reconnecting indicator refers to the chart's connection to the server. Allow pop-ups if the window does not open.
+#### Axis Chart control details
+
+- **Title and axes:** the title identifies the device and plotted axes. The horizontal axis is time; the vertical axis uses the selected scale. The axis names follow the alignment mode, for example RA/Dec or Az/Alt. The switches hide or show individual lines; they do not stop the mount.
+- **Data window:** choose **10 seconds, 30 seconds, 2 minutes, 5 minutes, 15 minutes or 30 minutes** of recent data. It is unavailable while paused.
+- **Scale:** choose **Steps**, **Degrees** or **Arc-seconds**. Changing scale changes the presentation of position data, not the mount's tracking speed.
+- **Pause / Resume:** Pause takes a snapshot of the visible window. The paused chart exposes download, zoom, pan and reset controls; Resume returns to the rolling live view. A paused snapshot is not a permanent recording.
+- **Clear:** clears the chart's collected points and paused snapshot. If paused, the Axis Chart returns to live mode. New samples can appear afterwards.
+- **Connection indicator:** Reconnecting or Disconnected describes the chart's connection to the server, not a physical limit or safety status. Allow browser pop-ups if the window does not open. The chart has no point-hover tooltip enabled.
 
 ---
 

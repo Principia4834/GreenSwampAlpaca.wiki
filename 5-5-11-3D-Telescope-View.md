@@ -1,6 +1,6 @@
 ﻿### 5.11 3D Telescope View
 
-**2026-11-25 17:00**
+**2026-11-25 17:09**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [5. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Page-Reference)
 
@@ -14,13 +14,26 @@ The toolbar provides **Save View**, **Center on Mount**, **Reset Camera** and **
 
 ![3D telescope view options](https://raw.githubusercontent.com/Principia4834/GreenSwampAlpaca/79db0250965f1cba336e8eb498a99620a46d32f7/GreenSwamp.Alpaca.Server/docs/images/user-guide/telescope-3d-options.png)
 
-| Options group | What it changes |
-|---|---|
-| **Appearance** | Choose the background and model colour; toggle the grid, cardinal labels and heading. Cardinal size is available when labels are shown. The model selector is available when assembly mode is off. |
-| **Mount composition** | Enable assembly mode to choose separate support, mount and telescope components and telescope size. These choices change the visualization, not the connected hardware. |
-| **Axis adjustments** | Adjust the displayed RA and Dec orientation to suit the model. These visual adjustments do not establish the mount's physical position or correct alignment. |
+The top row identifies the device and displays actual axis 1 and axis 2 angles; the header beneath shows RA, Dec, Az, Alt, LHA and LST. Drag the model view to change perspective and use the mouse wheel to zoom. **Save View** retains the camera view in this browser; **Center on Mount** recentres it and **Reset Camera** restores the camera. If compass heading is enabled, the numbered heading button shows the camera bearing; click it to face north.
 
-**Save View** retains the current camera view; **Center on Mount** recentres it and **Reset Camera** restores the camera. The model is a visual aid, not a collision detector. If the mount starts in an unknown position or its reference position is wrong, the displayed orientation may also be wrong. Always check the physical mount and its surroundings.
+#### Options cog: field reference
+
+| Field | What it changes |
+|---|---|
+| **Telescope model** | Select a built-in model when **Use Assembly** is off. |
+| **Background** | Choose North America, Heart or Rosette Nebula, M51, M33, star field or none. |
+| **Model color** | Choose the displayed model colour. |
+| **Show ground grid** | Show or hide the grid. |
+| **Show cardinal directions / Cardinal size** | Show or hide direction labels; choose Small, Medium, Large or Extra Large when shown. |
+| **Show compass heading** | Show or hide the clickable camera-bearing button. |
+| **Use Assembly** | Switch from the built-in model selection to separate support, mount and optical tube choices; compatibility depends on alignment and mount selection. |
+| **Support** | Choose small, medium or large tripod or pier in assembly mode. |
+| **Mount** | Choose the visual mount model in assembly mode; it does not change the connected driver. |
+| **Optical tube assembly / size** | Select the visual tube type and 50%, 75%, 100%, 125%, 150% or 200% size in assembly mode. |
+| **RA / Dec axis adjustment** | Adjust displayed orientation by −90 to +90° in one-degree steps. This does not change the physical mount reference or alignment. |
+| **Save Settings / Cancel** | Save applies and stores the selected viewer options in this browser; Cancel discards the dialog's pending choices. |
+
+The model is a visual aid, not a collision detector. If the mount starts in an unknown position or its reference position is wrong, the displayed orientation may also be wrong. Always check the physical mount and its surroundings.
 
 ---
 
