@@ -1,19 +1,26 @@
 ﻿### 6.3 Observatory Settings
 
-**2026-11-25 10:55**
+**2026-11-25 17:25**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [6. Settings Explorer In Depth](https://github.com/Principia4834/GreenSwampAlpaca/wiki/6.-Settings-Explorer-In-Depth)
 
-**Group: Observatory Settings**
+Select **Observatories** for the site list. **Add Observatory** opens a dialog with a unique name, latitude, longitude, elevation and UTC offset. Delete requires confirmation and the last site cannot be deleted. Add/delete changes are working-copy changes until saved; select a named site in the tree to edit it.
 
-Shared observatory location used as defaults when new devices are created. Fields:
-
-| Field | Description |
+| Site field | Meaning |
 |---|---|
-| Latitude | Observatory latitude in decimal degrees (−90 to +90) |
-| Longitude | Observatory longitude in decimal degrees (−180 to +180) |
-| Elevation | Elevation above sea level in metres |
-| UTC Offset | Local time offset from UTC (e.g. `01:00:00` for UTC+1) |
+| **Name** | A non-empty name unique among sites. |
+| **Latitude / Longitude** | Decimal degrees, −90 to +90 and −180 to +180 respectively; north and east are positive. |
+| **Elevation** | Metres above sea level, −500 to 9000. |
+| **UTC Offset** | Hours relative to UTC, −14 to +14; for example, `1` means UTC+1. |
+| **GPS / Cartes du Ciel** | Location-source connection settings and dialogs, described below. |
+
+**Copy to all devices** asks for confirmation and immediately saves latitude, longitude, elevation, GPS port and GPS baud rate to every device. It is a copy, not a live link; later edits to the site do not propagate automatically. It does not copy UTC offset or every advanced GPS/CdC setting. This saves the complete device working copies, including any other pending device edits; review those before confirming.
+
+#### GPS and Cartes du Ciel location sources
+
+Both an observatory leaf and a telescope's **Observatory Configuration** provide these panels. GPS offers port and baud rate; **Show Hidden** reveals parity, stop bits, data bits, timeout in seconds and handshake. Set them to match the receiver. **Connect** reads a fix; the dialog displays NMEA type, latitude, longitude, altitude, GPS UTC, PC UTC and their difference when available. **Apply** copies the received location into the current working editor; **Cancel/Close** does not. Review the fix and save the editor. The time comparison does not set the computer clock.
+
+For **Cartes du Ciel**, enter its server address and port and open **Connect**. With CdC running, **Fetch** displays its latitude, longitude and altitude beside the local values. The left arrow sends the local location to CdC immediately; the right arrow copies the CdC location to the current editor and closes the dialog. Save the editor to retain a copied-in location; Cancel cannot undo a location already sent to CdC.
 
 ---
 

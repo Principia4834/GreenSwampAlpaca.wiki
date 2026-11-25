@@ -1,6 +1,6 @@
 ﻿### 5.4 Monitor
 
-**2026-11-25 10:55**
+**2026-11-25 17:25**
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [5. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Page-Reference)
 
@@ -27,8 +27,7 @@ Expand the logging panel to adjust filters also available in Settings Explorer �
 - **Message Type Filters** — which severity levels appear (Info, Warning, Error, Debug, Data)
 - **Logging Control** — enable/disable the session log file, monitor log file, and charting data file
 
-Preset buttons at the top of the logging section apply commonly used filter combinations
-(Development, Production, Troubleshooting, Profile Debug) in one click.
+Use **Quick Set Actions** to select filter categories or clear filters; see [Section 6.5](https://github.com/Principia4834/GreenSwampAlpaca/wiki/6-6-5-Logging-Settings). The Logging editor is a combined panel, not a set of separate tree leaves.
 
 ---
 
