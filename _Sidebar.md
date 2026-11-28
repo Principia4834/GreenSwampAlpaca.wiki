@@ -1,0 +1,20 @@
+# User Guide
+
+[Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home)
+
+- [1. Overview](https://github.com/Principia4834/GreenSwampAlpaca/wiki/1.-Overview)
+- [2. System Requirements](https://github.com/Principia4834/GreenSwampAlpaca/wiki/2.-System-Requirements)
+- [3. Installation](https://github.com/Principia4834/GreenSwampAlpaca/wiki/3.-Installation)
+- [4. Getting Started](https://github.com/Principia4834/GreenSwampAlpaca/wiki/4.-Getting-Started)
+- [5. Navigating the User Interface](https://github.com/Principia4834/GreenSwampAlpaca/wiki/5.-Navigating-the-User-Interface)
+- [6. Page Reference](https://github.com/Principia4834/GreenSwampAlpaca/wiki/6.-Page-Reference)
+- [7. Settings Explorer In Depth](https://github.com/Principia4834/GreenSwampAlpaca/wiki/7.-Settings-Explorer-In-Depth)
+- [8. Adding a Telescope Device](https://github.com/Principia4834/GreenSwampAlpaca/wiki/8.-Adding-a-Telescope-Device)
+- [9. Mount Type Configuration Detail](https://github.com/Principia4834/GreenSwampAlpaca/wiki/9.-Mount-Type-Configuration-Detail)
+- [10. SkyWatcher Driver Configuration](https://github.com/Principia4834/GreenSwampAlpaca/wiki/10.-SkyWatcher-Driver-Configuration)
+- [11. Simulator Mode](https://github.com/Principia4834/GreenSwampAlpaca/wiki/11.-Simulator-Mode)
+- [12. Settings Files and Persistence](https://github.com/Principia4834/GreenSwampAlpaca/wiki/12.-Settings-Files-and-Persistence)
+- [13. ASCOM Client Compatibility](https://github.com/Principia4834/GreenSwampAlpaca/wiki/13.-ASCOM-Client-Compatibility)
+- [14. Troubleshooting](https://github.com/Principia4834/GreenSwampAlpaca/wiki/14.-Troubleshooting)
+- [Appendix A — Glossary](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Appendix-A-Glossary)
+- [Appendix B — File and Directory Locations](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Appendix-B-File-and-Directory-Locations)
