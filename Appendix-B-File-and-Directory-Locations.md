@@ -37,6 +37,17 @@ The installer registers a Windows Service named **GreenSwampAlpacaServer** point
 The package installs a systemd unit at `/lib/systemd/system/greenswamp-alpaca.service`.
 The service runs as the dedicated system account **greenswamp**.
 
+#### macOS (DMG)
+
+```bash
+/Applications/
+  GreenSwamp Alpaca Server.app           ← the application bundle
+    Contents/MacOS/GreenSwampAlpacaLauncher   ← launcher started by the app and the launch agent
+  Configure Background Startup.app       ← optional helper for the per-user launch agent
+```
+
+The application can be installed in `/Applications` or in your personal `~/Applications` folder. Enabling background startup with **Configure Background Startup** creates a per-user launch agent, `~/Library/LaunchAgents/com.greenswamp.alpaca.server.plist`, which starts the launcher with the `--service` option when you log in. See [macOS (DMG)](https://github.com/Principia4834/GreenSwampAlpaca/wiki/3.5-macOS-DMG).
+
 ---
 
 ### B.2 User Configuration Files
@@ -61,6 +72,8 @@ Default roots, before the version subfolder is appended:
 | Windows service | `%PUBLIC%\Documents\GreenSwampServer` |
 | Linux interactive | `~/.config/GreenSwampAlpaca` |
 | Linux systemd service | `STATE_DIRECTORY`, typically `/var/lib/greenswamp-alpaca`; otherwise the service user's `GreenSwampServer` folder or `/var/lib/greenswamp-alpaca` |
+| macOS interactive | `~/.config/GreenSwampAlpaca` |
+| macOS background startup (launch agent) | `~/GreenSwampServer` |
 
 `--service-settings-path=<path>` takes precedence over `GREENSWAMP_SETTINGS_PATH`; either overrides the default root. A version subfolder is still used. Service and override logs are placed in a `Logs` subfolder of the root, not the version folder. Browser display and 3D-view preferences are not included in the server settings folder.
 
@@ -74,13 +87,15 @@ Log files record session activity, errors and mount communication according to t
 | --- | --- |
 | Windows interactive | `Documents\GreenSwamp\AlpacaServer` under the current user |
 | Linux interactive | `~/GreenSwamp/AlpacaServer` |
+| macOS interactive | `~/GreenSwamp/AlpacaServer` |
+| macOS background startup (launch agent) | `~/GreenSwampServer/Logs`; the launch agent's own output goes to `~/Library/Logs/GreenSwampAlpaca/` (`launchd.out.log` and `launchd.err.log`) |
 | Service or settings-root override | `Logs` under the active settings root |
 
-The Linux systemd unit also sends standard output and errors to the journal. The actual configured log path and logging options may differ; check **Monitor** or **Settings Explorer** → **Logging**.
+The Linux systemd unit also sends standard output and errors to the journal. On macOS a background launch agent's standard output and errors go to the launchd log files above. The actual configured log path and logging options may differ; check **Monitor** or **Settings Explorer** → **Logging**.
 
 ---
 
-*Green Swamp Alpaca Server — User Guide — 2026-11-29 18:09*
+*Green Swamp Alpaca Server — User Guide — 2026-11-29 18:26*
 
 ---
 
