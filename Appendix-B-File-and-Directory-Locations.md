@@ -41,7 +41,7 @@ The service runs as the dedicated system account **greenswamp**.
 
 ### B.2 User Configuration Files
 
-The server places settings in a version subfolder under its settings root. **Check Settings** displays the active folder. Typical files include:
+The server places settings in a version subfolder under its settings root. Typical files include:
 
 | File | Contents |
 | --- | --- |
@@ -80,7 +80,7 @@ The Linux systemd unit also sends standard output and errors to the journal. The
 
 ---
 
-*Green Swamp Alpaca Server — User Guide — 2026-11-29 17:03*
+*Green Swamp Alpaca Server — User Guide — 2026-11-29 18:09*
 
 ---
 

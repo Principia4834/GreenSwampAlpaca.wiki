@@ -1,10 +1,14 @@
-[Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [← 14. Troubleshooting](https://github.com/Principia4834/GreenSwampAlpaca/wiki/14.-Troubleshooting) · [Appendix B — File and Directory Locations →](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Appendix-B-File-and-Directory-Locations)
+[Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [← 10. Troubleshooting](https://github.com/Principia4834/GreenSwampAlpaca/wiki/10.-Troubleshooting) · [Appendix B — File and Directory Locations →](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Appendix-B-File-and-Directory-Locations)
 
 ## Appendix A — Glossary
 
 This glossary explains the astronomy and telescope terms used in this guide. More terms will be added as the guide grows.
 
 ### A.1 Terms
+
+**Active clients** — The ASCOM programs currently connected to a device. Shown on the Mount Status page.
+
+**Actual and App axis position** — Two views of where each mount axis is. *Actual* is the angle the axis has physically turned to, read from the mount. *App* is the same angle converted into the server's working coordinate system, allowing for mount type, hemisphere and pier side. Sky coordinates are calculated from the App values.
 
 **Alignment mode** — The type of mount geometry a device uses: German equatorial (`GermanPolar`), polar or fork equatorial (`Polar`) or alt-azimuth (`AltAz`). See [A.2 Mount types](#a2-mount-types).
 
@@ -24,17 +28,23 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 
 **Backlash** — The small amount of free play in a mount's gears. When an axis reverses direction, the motor turns a little before the telescope starts to move. Backlash compensation adds a few motor steps to take up that slack. Guiding software may also compensate, so avoid stacking both without care.
 
+**Baud rate** — The speed of a serial connection, in bits per second. The server and the mount must use the same baud rate.
+
+**Capabilities** — A code the SkyWatcher controller reports to say which features it supports. It is shown as received and is mainly useful when asking for support.
+
 **Celestial pole** — The point in the sky around which the stars appear to turn. An equatorial mount's right ascension axis is aligned with it.
 
 **Client** — Any program that connects to the server to control a mount, such as a planetarium, imaging or automation application. Several clients can connect to the same device at once.
 
-**Custom gearing** — A setting for mounts whose gears have been replaced or changed. You enter the total motor steps for one turn of each axis and the number of teeth on each worm gear, and the server uses them instead of the mount's standard values. Leave it off unless you have changed the gearing. See *Steps per revolution* and *Worm steps per revolution*.
+**Custom gearing** — Lets you enter new gear details if you have replaced gears or changed the ratio. Enter the total steps for RA and Dec, and the total worm steps for each axis; the total steps divided by the total worm steps gives the number of teeth on the worm wheel. Use whole numbers only, and round down if the result has a fraction. Leave it off unless you have changed the gearing. See *Steps per revolution*, *Worm steps per revolution* and *Tracking offset*.
 
 **Declination (Dec)** — How far an object is north or south of the celestial equator, in degrees. It is the sky's equivalent of latitude: +90° at the north celestial pole and −90° at the south.
 
 **Device number** — The whole number (0, 1, 2, …) that identifies each telescope on the server. Clients use it to choose which mount to control.
 
-**Frequency (timer frequency)** — The speed of the clock inside the mount's motor controller, shown for each axis on the Mount Status page. The server uses it to turn a wanted speed into the step timing the controller needs. It is reported by the controller and is for diagnosis only; you do not set it.
+**Encoders** — Position sensors on the mount axes. When fitted, the mount can report where it is actually pointing rather than where it was told to go.
+
+**Frequency (timer frequency)** — The speed of the clock in the motor controller that times the motor steps. It is reported by the controller for each axis and you do not set it.
 
 **Guide pulse (pulse guiding)** — A very short movement command sent by guiding software to correct small tracking errors. It is measured in milliseconds and sent to the right ascension or declination axis.
 
@@ -42,15 +52,21 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 
 **Home** — A known reference position of the mount, used as a starting point when the mount is not sure where it is pointing. On a German equatorial mount it is counterweight down with the declination axis pointing at the celestial pole. On a polar mount it is azimuth pointing south (north in the southern hemisphere) with the tube 5° above horizontal. On an alt-az mount it is azimuth pointing north with the tube horizontal. Home is not the same as a park position, even if the coordinates match.
 
+**Home sensor** — A switch or sensor on the mount that lets it find its home position by itself, used by AutoHome. Not every mount has one.
+
 **Horizon limit** — The lowest altitude the mount is allowed to track or Go To. The server can stop tracking, park, or do nothing when it is reached.
 
 **Hour angle (LHA)** — How far an object is east or west of the local meridian, measured as a time or angle. The local hour angle (LHA) is shown on the status pages.
+
+**Limit warning** — An indication that an axis is at, or close to, one of its limits. It is a prompt to act; it does not by itself stop the mount.
 
 **Local sidereal time (LST)** — The right ascension that is crossing the local meridian right now. It is the sky's clock for your location.
 
 **Meridian** — The imaginary line in the sky running from north to south through the point directly overhead. Objects are highest in the sky when they cross it.
 
 **Meridian flip** — On a German equatorial mount, swinging the telescope from one side of the pier to the other as an object crosses the meridian. This keeps the counterweight below the telescope and avoids collisions with the pier.
+
+**Minimum pulse** — The shortest guiding pulse, in milliseconds, that the mount will carry out for each axis. Shorter pulses are rejected because they are too small to move the mount reliably.
 
 **One Click Start** — A hand controller option: click a direction once to start moving and click again to stop, instead of holding the button.
 
@@ -59,6 +75,10 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 **PEC / PPEC** — Periodic error correction. A mount's gearing has small repeating errors. PEC (or PPEC, its programmable form) records and corrects them on mounts that support it. Check the mount's own documentation before changing these settings.
 
 **Pier side** — Which side of the pier a German equatorial mount's telescope is on (east or west). A meridian flip changes it.
+
+**Power event** — A report from the SkyWatcher controller that its supply voltage dropped too low. Shown on the Mount Status page.
+
+**Refraction** — The bending of light as it passes through the atmosphere, which makes objects look slightly higher than they are. When refraction correction is on, the server adjusts coordinates to allow for it, using the temperature and elevation you have set.
 
 **ReSync** — Telling the mount that it is at Home or at a named park position, without moving it. Unlike *Sync*, it uses a reference position rather than sky coordinates.
 
@@ -78,7 +98,9 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 
 **Tracking limit** — How far past the meridian a mount may keep tracking before the server stops it, parks it or does nothing.
 
-**Worm steps per revolution** — The number of motor steps needed to turn an axis's worm screw once. Dividing the axis's steps per revolution by this number gives the number of teeth on the worm wheel. It is reported for each axis on the Mount Status page and is also used with *Custom gearing*.
+**Tracking offset** — A small percentage of sidereal speed added to the tracking rate to cancel steady drift. Leave it at zero until a drift test shows an offset is needed. It is applied only while tracking is below twice sidereal speed. Shown as Custom OffsetOk  RA / Dec on the Mount Status page.
+
+**Worm steps per revolution** — The number of motor steps for one full turn of the worm gear on an axis. Dividing the axis's steps per revolution by this gives the number of teeth on the worm wheel.
 
 **Zenith** — The point in the sky directly overhead (altitude 90°).
 
@@ -129,4 +151,4 @@ An Alt Az flip will swap between these positions.
 
 ---
 
-[Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [← 14. Troubleshooting](https://github.com/Principia4834/GreenSwampAlpaca/wiki/14.-Troubleshooting) · [Appendix B — File and Directory Locations →](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Appendix-B-File-and-Directory-Locations)
+[Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home) · [← 10. Troubleshooting](https://github.com/Principia4834/GreenSwampAlpaca/wiki/10.-Troubleshooting) · [Appendix B — File and Directory Locations →](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Appendix-B-File-and-Directory-Locations)
