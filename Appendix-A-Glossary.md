@@ -12,9 +12,13 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 
 **Altitude (Alt)** — How high an object is above the horizon, in degrees. The horizon is 0° and the point directly overhead (the zenith) is 90°.
 
+**Anti-backlash** — See *Backlash*.
+
 **ASCOM** — Astronomy Common Object Model: the industry standard that lets astronomy software and equipment such as mounts, cameras and domes work together.
 
 **ASCOM Alpaca** — The network version of ASCOM. Software and equipment talk to each other using ordinary web (HTTP) connections, so they can be on different computers and different operating systems. The server also supports Alpaca discovery, which lets client software find it on the network automatically.
+
+**AutoHome** — A search in which the mount moves each axis in small steps until it finds its home sensor. It recovers a known position after, for example, a power loss. Only mounts with home sensors can use it.
 
 **Azimuth (Az)** — The compass direction of an object along the horizon, in degrees: north is 0°, east is 90°, south is 180° and west is 270°.
 
@@ -30,19 +34,29 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 
 **Guide pulse (pulse guiding)** — A very short movement command sent by guiding software to correct small tracking errors. It is measured in milliseconds and sent to the right ascension or declination axis.
 
-**Home** — A known reference position of the mount, used as a starting point when the mount is not sure where it is pointing.
+**Hand controller** — The on-screen direction buttons (and optional gamepad) used to move the mount by hand.
+
+**Home** — A known reference position of the mount, used as a starting point when the mount is not sure where it is pointing. On a German equatorial mount it is counterweight down with the declination axis pointing at the celestial pole. On a polar mount it is azimuth pointing south (north in the southern hemisphere) with the tube 5° above horizontal. On an alt-az mount it is azimuth pointing north with the tube horizontal. Home is not the same as a park position, even if the coordinates match.
+
+**Horizon limit** — The lowest altitude the mount is allowed to track or Go To. The server can stop tracking, park, or do nothing when it is reached.
 
 **Hour angle (LHA)** — How far an object is east or west of the local meridian, measured as a time or angle. The local hour angle (LHA) is shown on the status pages.
+
+**Local sidereal time (LST)** — The right ascension that is crossing the local meridian right now. It is the sky's clock for your location.
 
 **Meridian** — The imaginary line in the sky running from north to south through the point directly overhead. Objects are highest in the sky when they cross it.
 
 **Meridian flip** — On a German equatorial mount, swinging the telescope from one side of the pier to the other as an object crosses the meridian. This keeps the counterweight below the telescope and avoids collisions with the pier.
+
+**One Click Start** — A hand controller option: click a direction once to start moving and click again to stop, instead of holding the button.
 
 **Park** — A chosen position in which the mount is stopped and stored safely. A mount can have several named park positions.
 
 **PEC / PPEC** — Periodic error correction. A mount's gearing has small repeating errors. PEC (or PPEC, its programmable form) records and corrects them on mounts that support it. Check the mount's own documentation before changing these settings.
 
 **Pier side** — Which side of the pier a German equatorial mount's telescope is on (east or west). A meridian flip changes it.
+
+**ReSync** — Telling the mount that it is at Home or at a named park position, without moving it. Unlike *Sync*, it uses a reference position rather than sky coordinates.
 
 **Right ascension (RA)** — How far east an object is along the celestial equator from a fixed reference point, measured in hours (0–24). It is the sky's equivalent of longitude. RA and Dec together locate an object on the sky.
 
@@ -53,6 +67,10 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 **Sync** — Telling the mount that it is currently pointing at a given position so that it corrects its idea of where it is.
 
 **Tracking** — Moving the mount continuously to follow an object as the sky turns.
+
+**Tracking limit** — How far past the meridian a mount may keep tracking before the server stops it, parks it or does nothing.
+
+**Zenith** — The point in the sky directly overhead (altitude 90°).
 
 ### A.2 Mount types
 
