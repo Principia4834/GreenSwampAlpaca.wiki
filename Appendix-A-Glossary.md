@@ -28,9 +28,13 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 
 **Client** — Any program that connects to the server to control a mount, such as a planetarium, imaging or automation application. Several clients can connect to the same device at once.
 
+**Custom gearing** — A setting for mounts whose gears have been replaced or changed. You enter the total motor steps for one turn of each axis and the number of teeth on each worm gear, and the server uses them instead of the mount's standard values. Leave it off unless you have changed the gearing. See *Steps per revolution* and *Worm steps per revolution*.
+
 **Declination (Dec)** — How far an object is north or south of the celestial equator, in degrees. It is the sky's equivalent of latitude: +90° at the north celestial pole and −90° at the south.
 
 **Device number** — The whole number (0, 1, 2, …) that identifies each telescope on the server. Clients use it to choose which mount to control.
+
+**Frequency (timer frequency)** — The speed of the clock inside the mount's motor controller, shown for each axis on the Mount Status page. The server uses it to turn a wanted speed into the step timing the controller needs. It is reported by the controller and is for diagnosis only; you do not set it.
 
 **Guide pulse (pulse guiding)** — A very short movement command sent by guiding software to correct small tracking errors. It is measured in milliseconds and sent to the right ascension or declination axis.
 
@@ -64,11 +68,17 @@ This glossary explains the astronomy and telescope terms used in this guide. Mor
 
 **Slew** — A fast movement of the mount to a new position, for example when you use Go To.
 
+**Steps per arc-second** — How many motor steps move an axis by one arc-second of sky. It is the steps per revolution divided by 360 and then by 3,600, and is shown for RA and Dec on the Mount Status page. A larger number means finer movement.
+
+**Steps per revolution** — The number of motor steps needed to turn an axis once through 360°. It depends on the motor, gearbox and gears, and is reported by the controller for each axis (RA and Dec). The charts use it to convert steps into degrees and arc-seconds. See *Worm steps per revolution*.
+
 **Sync** — Telling the mount that it is currently pointing at a given position so that it corrects its idea of where it is.
 
 **Tracking** — Moving the mount continuously to follow an object as the sky turns.
 
 **Tracking limit** — How far past the meridian a mount may keep tracking before the server stops it, parks it or does nothing.
+
+**Worm steps per revolution** — The number of motor steps needed to turn an axis's worm screw once. Dividing the axis's steps per revolution by this number gives the number of teeth on the worm wheel. It is reported for each axis on the Mount Status page and is also used with *Custom gearing*.
 
 **Zenith** — The point in the sky directly overhead (altitude 90°).
 
