@@ -2,6 +2,7 @@
 
 [Contents](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Home)
 
+- [Quick Start](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Quick-Start)
 - [1. Overview](https://github.com/Principia4834/GreenSwampAlpaca/wiki/1.-Overview)
 - [2. System Requirements](https://github.com/Principia4834/GreenSwampAlpaca/wiki/2.-System-Requirements)
 - [3. Installation](https://github.com/Principia4834/GreenSwampAlpaca/wiki/3.-Installation)
