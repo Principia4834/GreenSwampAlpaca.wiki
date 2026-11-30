@@ -2,7 +2,7 @@
 
 > This wiki is a copy of the [user guide in the repository](https://github.com/Principia4834/GreenSwampAlpaca/blob/master/GreenSwamp.Alpaca.Server/docs/USER-GUIDE.md), split into one page per section. Some sections are still being edited.
 
-**2026-11-30 09:46**
+**2026-11-30 09:53**
 
 **New here? Start with the [Quick Start](https://github.com/Principia4834/GreenSwampAlpaca/wiki/Quick-Start).**
 

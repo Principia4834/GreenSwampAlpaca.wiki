@@ -95,7 +95,7 @@ The Linux systemd unit also sends standard output and errors to the journal. On 
 
 ---
 
-*Green Swamp Alpaca Server — User Guide — 2026-11-30 09:46*
+*Green Swamp Alpaca Server — User Guide — 2026-11-30 09:53*
 
 ---
 
